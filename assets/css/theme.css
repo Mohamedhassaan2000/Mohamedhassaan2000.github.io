@@ -377,3 +377,11 @@ img { -webkit-user-drag: none; user-drag: none; -webkit-touch-callout: none; -we
   .c2-social { width: 100%; }
   .c2-social .btn-outline { flex: 1; }
 }
+
+/* headings that split "My work" (approved / not approved) */
+.g-group { margin: 0 0 28px; }
+.gallery + .g-group { margin-top: clamp(64px, 9vw, 120px); padding-top: clamp(40px, 5vw, 64px); border-top: 1px solid rgba(255, 255, 255, .22); }
+.g-group .tag { display: inline-block; padding: 8px 16px; border-radius: 99px; border: 1px solid rgba(255, 255, 255, .35); font-size: 14px; font-weight: 600; color: #d8d6cf; }
+.g-group.ok .tag { background: #b5c99a; border-color: #b5c99a; color: #14150f; }
+.g-group h2 { margin: 16px 0 8px; font-size: clamp(28px, 4vw, 48px); line-height: 1.1; letter-spacing: -.03em; font-weight: 600; }
+.g-group p { max-width: 52ch; color: #b5b3ab; }

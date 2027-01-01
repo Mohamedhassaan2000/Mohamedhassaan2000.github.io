@@ -14,6 +14,7 @@
 
   // "My work" = sheets the user marked as theirs; everything else is team context
   const mine = p.work || [];
+  const groups = p.groups || [];
   const mineSrc = new Set(mine.map(w => w.src));
   const individual = /individual/i.test(p.team || "");
   const context = individual ? [] : p.images.filter(src => !mineSrc.has(src)).map(src => ({ src, caption: "" }));
@@ -38,10 +39,10 @@
     }
     return rows;
   };
-  const gallery = (list, set) => rowsOf(list).map(([kind, items, s]) => `<div class="g-row ${kind}">${items.map((it, j) => `
-      <figure data-mask data-cursor="view" data-cursor-label="Open" data-set="${set}" data-i="${s + j}">
+  const gallery = (list, set, from = 0) => rowsOf(list).map(([kind, items, s]) => `<div class="g-row ${kind}">${items.map((it, j) => `
+      <figure data-mask data-cursor="view" data-cursor-label="Open" data-set="${set}" data-i="${from + s + j}">
         <div class="ph"><img src="${esc(it.src)}" alt="${esc(it.caption || p.title)}" loading="lazy" draggable="false"></div>
-        <figcaption><span class="n">${pad(s + j + 1)}</span>${esc(it.caption || "")}</figcaption>
+        <figcaption><span class="n">${pad(from + s + j + 1)}</span>${esc(it.caption || "")}</figcaption>
       </figure>`).join("")}</div>`).join("");
 
   const stageImg = i => {
@@ -90,7 +91,11 @@
         <div class="counter"><span>My work</span><span class="bar"></span><span class="of">${pad(mine.length)} sheets</span></div>
         <p>My own sheets.</p>
       </div>
-      <div class="gallery">${gallery(mine, "mine")}</div>
+      ${groups.length ? groups.map((g, k) => {
+        const end = groups[k + 1]?.from ?? mine.length;
+        return `<div class="g-group ${g.ok ? "ok" : ""}"><span class="tag">${esc(g.tag)}</span><h2>${esc(g.title)}</h2><p>${esc(g.text)}</p></div>
+      <div class="gallery">${gallery(mine.slice(g.from, end), "mine", g.from)}</div>`;
+      }).join("") : `<div class="gallery">${gallery(mine, "mine")}</div>`}
     </section>` : ""}
 
     ${context.length ? `
@@ -131,7 +136,8 @@
     vStage.classList.remove("zoomed");
     vImg.src = list[cur].src;
     $(".v-title", V).textContent = `${p.title}${list[cur].caption ? " — " + list[cur].caption : ""}`;
-    $(".v-count", V).textContent = `${setName} · ${pad(cur + 1)} / ${pad(list.length)}`;
+    const g = setName === "My work" && groups.filter(x => x.from <= cur).pop();
+    $(".v-count", V).textContent = `${g ? g.tag : setName} · ${pad(cur + 1)} / ${pad(list.length)}`;
     $$("button", vThumbs).forEach((b, k) => b.classList.toggle("on", k === cur));
     $$("button", vThumbs)[cur]?.scrollIntoView({ block: "nearest", inline: "center" });
   };

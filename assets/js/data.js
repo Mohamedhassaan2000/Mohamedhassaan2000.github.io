@@ -13,9 +13,9 @@ window.PROFILE = {
   // Behance profile link — the Behance tile in Contact stays hidden while this is empty
   behance: "https://www.behance.net/mohamedhassaan9",
   photo: "assets/img/me.jpg?v=8",
-  cv: "assets/cv/Mohamed-Hassaan-CV.pdf?v=5",
+  cv: "assets/cv/Mohamed-Hassaan-CV.pdf?v=6",
   // page images shown by the in-site "View CV" viewer (regenerate when the CV PDF changes)
-  cvPages: ["assets/cv/pages/cv-1.jpg?v=5"],
+  cvPages: ["assets/cv/pages/cv-1.jpg?v=6"],
   status: "Open to full-time roles",
   // About section on the home page (<em> = highlighted words)
   // About section: one lead sentence, then the rest as short paragraphs (<p> per paragraph)
@@ -165,11 +165,11 @@ const PROJECTS = [
     slug: "airshow",
     category: "design",
     title: "El Alamein International Airshow",
-    tags: ["Façade Design", "Landscape & Promenade"], // your part, shown on the card
+    tags: ["Landscape Design", "Promenade"], // your part, shown on the card
     type: "Exhibition & aviation hub",
     location: "El Alamein, Egypt",
     year: "",
-    summary: "Egypt's international airshow hub — I worked on the VIP restaurant façade, the landscape and the promenade.",
+    summary: "Egypt's international airshow hub — I designed the landscape and the promenade.",
     concept: "An aviation gateway: an arrival plaza and a central drum lead into a light-filled exhibition hall, wrapped by a landscaped promenade.",
     stages: [
       { title: "Zoning & site layout", text: "Concept zoning diagram, site layout and visitor flows." },
@@ -179,23 +179,27 @@ const PROJECTS = [
       { title: "Interiors", text: "Registration hall, presidential stand, welcome hall, atrium and exhibition levels." },
       { title: "Sections & presidential route", text: "Architectural sections through the halls and the VIP sequence." }
     ],
-    roleLine: "VIP restaurant façade, landscape and promenade design, and 3D modeling of the surrounding buildings.",
+    roleLine: "Landscape and promenade design, and 3D modeling of the surrounding buildings.",
     stage: ["Design Development"],
     team: "DOSOR STUDIO design team",
     software: ["SketchUp"],
     role: [
-      "Designed the façade of the VIP Restaurant",
       "Designed the landscape and the promenade",
       "Modeled the surrounding buildings in 3D"
     ],
-    cover: img("airshow", 27), // the promenade
-    images: [1, 2, 3, 9, 10, 11, 13, 14, 15, 16, 17, 18, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 53, 54, 55].map(n => img("airshow", n)),
+    cover: img("airshow", 14), // ceremonial entrance
+    images: [14, 1, 3, 18, 9, 16, 55, 2, 11, 15, 29, 30, 22, 25, 26, 27, 28, 23, 24, 13, 10, 17, 53, 54].map(n => img("airshow", n)),
     // AIRSHOW-503 · image numbers refer to assets/img/projects/airshow/NN.jpg
-    // 31–33: VIP Restaurant · 22–28: promenade · 29–30: landscape
     work: work("airshow", [
-      [31, "VIP Restaurant — façade"],
-      [32, "VIP Restaurant — façade views"],
-      [33, "VIP Restaurant — approach"],
+      [14, "Ceremonial entrance — arches, palms and flags"],
+      [1, "Arrival plaza — fountain and planting"],
+      [3, "Ceremonial entrance"],
+      [9, "Front landscape — plaza, gardens and shaded parking"],
+      [18, "Entrance plaza — aerial view"],
+      [16, "Front landscape and parking"],
+      [55, "Arrival plaza at night"],
+      [2, "Site lighting at night"],
+      [11, "The site from the airfield"],
       [15, "Landscape — aerial view"],
       [29, "Landscape zoning and promenade"],
       [30, "Landscape — visitor welcome areas"],
@@ -385,8 +389,8 @@ const PROJECTS = [
       "Prepared the façade layers and design vocabulary studies",
       "Studied façade lighting and signage locations"
     ],
-    images: imgs("abraj-khaznah", 19),
-    // 01–15: renders and public realm (team) · 16–19: my studies
+    images: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 16, 17, 18, 19].map(n => img("abraj-khaznah", n)),
+    // 01–13: renders (team) · 16–19: my studies
     work: work("abraj-khaznah", [
       [16, "Façade layers analysis"],
       [17, "Façade design vocabulary — rawasheen, podium arcades, gates and entrances"],
@@ -475,16 +479,21 @@ const PROJECTS = [
     ],
     roleLine: "Designed the client-approved façade, and 4 of the 6 options in the first round.",
     stage: ["Concept", "Design development"],
-    team: "DOSOR STUDIO design team — first-round options 2 and 6 by teammates",
+    team: "DOSOR STUDIO design team",
     software: ["SketchUp", "AI Rendering"],
     role: [
       "Designed the client-approved façade",
       "Developed 4 colour options and 3 material variations",
       "Designed 4 of the 6 first-round options"
     ],
-    images: imgs("ftx", 45),
+    images: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45].map(n => img("ftx", n)),
     cover: img("ftx", 36), // approved design — corner view
-    // 01: option 4 · 02–20: options 1, 3, 4, 5 (mine) · 21–32: options 2 and 6 · 33–34: comparison · 35–45: approved design (mine)
+    // 01: option 4 · 02–20: options 1, 3, 4, 5 (mine) · 35–45: approved design (mine)
+    // splits "My work" under separate headings; `from` is the position in the list below
+    groups: [
+      { from: 0, tag: "Approved", ok: true, title: "Approved design", text: "The façade the client approved, with its colour and material options." },
+      { from: 11, tag: "Not approved", title: "Earlier options", text: "First-round proposals. The client did not choose these." }
+    ],
     work: work("ftx", [
       [36, "Approved design — corner view"],
       [37, "Approved design — street elevation"],
