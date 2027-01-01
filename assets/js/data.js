@@ -241,19 +241,19 @@ const PROJECTS = [
       "Set the materials: stone, timber and marble",
       "Modeled in SketchUp and rendered with AI"
     ],
-    cover: img("airshow-vip", 5), // dining area with the spiral stair
+    cover: img("airshow-vip", 5), // lounge by the spiral stair
     images: imgs("airshow-vip", 10),
     // images follow the file numbers 101 (1) … 101 (10)
     work: work("airshow-vip", [
-      [1, "Lounge by the spiral stair"],
+      [1, "Dining hall under the dome skylight"],
       [2, "Double-height dining hall"],
-      [3, "Main axis toward the entrance"],
-      [4, "Dining hall under the dome skylight"],
-      [5, "Dining area — marble inlay floor"],
+      [3, "Dining hall — mezzanine and tall windows"],
+      [4, "Dining area — marble inlay floor"],
+      [5, "Lounge by the spiral stair"],
       [6, "Lounge and spiral stair"],
-      [7, "View from the mezzanine"],
+      [7, "Main axis toward the entrance"],
       [8, "Dining hall — timber and stone wall"],
-      [9, "Entrance lobby"],
+      [9, "View from the mezzanine"],
       [10, "Mezzanine — VIP lounge"]
     ])
   },
