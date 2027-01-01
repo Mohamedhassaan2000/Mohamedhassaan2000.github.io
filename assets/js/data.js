@@ -465,7 +465,7 @@ const PROJECTS = [
       "A warm sandy-orange palette against dark glazing and a dark base",
       "Solid & void study to balance the masses against the openings",
       "Lighting study: warm grazing light that picks out the folds and screens at night",
-      "After approval: four colour options and three material variations sent for the client's choice",
+      "After approval: four colour options sent for the client's choice",
       "Earlier round — option 1: perforated white screens with a red, flowing canopy over the entrance",
       "Earlier round — option 3: red and black vertical panels with large-scale branding",
       "Earlier round — option 4: alternating red and black bands that wrap the whole building",
@@ -475,7 +475,7 @@ const PROJECTS = [
       { title: "First round", text: "Six façade options — 1, 3, 4 and 5 by me.", mine: true },
       { title: "New design", text: "Dynamic perforated façade — approved by the client.", mine: true },
       { title: "Façade studies", text: "Solid & void and lighting studies.", mine: true },
-      { title: "Colour & material", text: "Four colour options and three material variations.", mine: true }
+      { title: "Colour options", text: "Four colour options for the client to choose from.", mine: true }
     ],
     roleLine: "Designed the client-approved façade, and 4 of the 6 options in the first round.",
     stage: ["Concept", "Design development"],
@@ -483,16 +483,16 @@ const PROJECTS = [
     software: ["SketchUp", "AI Rendering"],
     role: [
       "Designed the client-approved façade",
-      "Developed 4 colour options and 3 material variations",
+      "Developed 4 colour options",
       "Designed 4 of the 6 first-round options"
     ],
-    images: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45].map(n => img("ftx", n)),
+    images: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44].map(n => img("ftx", n)),
     cover: img("ftx", 36), // approved design — corner view
-    // 01: option 4 · 02–20: options 1, 3, 4, 5 (mine) · 35–45: approved design (mine)
+    // 01: option 4 · 02–20: options 1, 3, 4, 5 (mine) · 35–44: approved design (mine)
     // splits "My work" under separate headings; `from` is the position in the list below
     groups: [
-      { from: 0, tag: "Approved", ok: true, title: "Approved design", text: "The façade the client approved, with its colour and material options." },
-      { from: 11, tag: "Not approved", title: "Earlier options", text: "First-round proposals. The client did not choose these." }
+      { from: 0, tag: "Approved", ok: true, title: "Approved design", text: "The façade the client approved, with its colour options." },
+      { from: 10, tag: "Not approved", title: "Earlier options", text: "First-round proposals. The client did not choose these." }
     ],
     work: work("ftx", [
       [36, "Approved design — corner view"],
@@ -505,7 +505,6 @@ const PROJECTS = [
       [42, "Colour option 2"],
       [43, "Colour option 3"],
       [44, "Colour option 4"],
-      [45, "Material variations"],
       [2, "Option 1 — street view"],
       [3, "Option 1 — front view"],
       [4, "Option 1 — corner view"],
